@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const User = require('../models/User');
 const crypto = require('crypto');
+const validator = require('validator');
 
 // Mock Transport for Demo (Replace with real SMTP in production)
 // In a real app, you would use SendGrid, Gmail, etc.
@@ -26,7 +27,12 @@ router.post('/register', async (req, res) => {
     const { name, email, password, role, firmName } = req.body;
 
     try {
-        let user = await User.findOne({ email });
+        if (!validator.isEmail(email)) {
+             return res.status(400).json({ msg: 'Please do enter a valid mail.' });
+        }
+
+        let user = await User.find
+        One({ email });
         if (user) return res.status(400).json({ msg: 'User already exists' });
 
         // Generate verification token

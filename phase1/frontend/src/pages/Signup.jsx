@@ -28,28 +28,38 @@ const Signup = () => {
 
                 {!msg && (
                     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                        <input
-                            type="text"
-                            placeholder="Full Name"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            required
-                        />
+                        <div className="flex flex-col gap-1">
+                            <label style={{ fontSize: '0.9rem', fontWeight: '500' }}>Full Name <span style={{ color: 'red' }}>*</span></label>
+                            <input
+                                type="text"
+                                placeholder="Full Name"
+                                value={formData.name}
+                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                required
+                            />
+                        </div>
 
-                        <input
-                            type="email"
-                            placeholder="Email Address"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            required
-                        />
-                        <input
-                            type="password"
-                            placeholder="Password"
-                            value={formData.password}
-                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                            required
-                        />
+                        <div className="flex flex-col gap-1">
+                            <label style={{ fontSize: '0.9rem', fontWeight: '500' }}>Email Address <span style={{ color: 'red' }}>*</span></label>
+                            <input
+                                type="email"
+                                placeholder="Email Address"
+                                value={formData.email}
+                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                required
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                            <label style={{ fontSize: '0.9rem', fontWeight: '500' }}>Password <span style={{ color: 'red' }}>*</span></label>
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                value={formData.password}
+                                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                                required
+                            />
+                        </div>
                         <button type="submit" className="btn btn-accent">Register</button>
                     </form>
                 )}
