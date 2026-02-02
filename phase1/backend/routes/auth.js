@@ -27,12 +27,17 @@ router.post('/register', async (req, res) => {
     const { name, email, password, role, firmName } = req.body;
 
     try {
-        if (!validator.isEmail(email)) {
+        if (!email || !validator.isEmail(email)) {
              return res.status(400).json({ msg: 'Please do enter a valid mail.' });
         }
 
-        let user = await User.find
-        One({ email });
+        // Custom validation: Local part (before @) cannot be only numbers
+        const localPart = email.split('@')[0];
+        if (/^\d+$/.test(localPart)) {
+            return res.status(400).json({ msg: 'Please do enter a valid mail.' });
+        }
+
+        let user = await User.findOne({ email });
         if (user) return res.status(400).json({ msg: 'User already exists' });
 
         // Generate verification token

@@ -24,7 +24,7 @@ const Navbar = () => {
             top: 0,
             zIndex: 1000
         }}>
-            <div className="container flex justify-between items-center">
+            <div className="flex justify-between items-center w-full px-100">
                 <Link to="/" className="logo" style={{
                     fontSize: '1.25rem',
                     fontWeight: 800,
